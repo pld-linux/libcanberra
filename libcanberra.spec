@@ -1,7 +1,7 @@
 #
 # Conditional build:
 %bcond_without	gtk3		# gtk+3 support
-%bcond_with	gnome2		# with GDK ready sound
+%bcond_with	gnome2		# GDK ready sound
 
 Summary:	libcanberra - the portable sound event library
 Summary(pl.UTF-8):	libcanberra - przenośna biblioteka zdarzeń dźwiękowych
@@ -30,20 +30,21 @@ BuildRequires:	libtool >= 2:2.2.0
 BuildRequires:	libvorbis-devel
 BuildRequires:	pkgconfig
 BuildRequires:	pulseaudio-devel >= 0.9.11-1
+BuildRequires:	rpm-build >= 4.6
 BuildRequires:	rpmbuild(macros) >= 1.527
 BuildRequires:	tar >= 1:1.22
 BuildRequires:	tdb-devel >= 2:1.1
 BuildRequires:	udev-devel >= 1:160
 BuildRequires:	xorg-lib-libX11-devel
 BuildRequires:	xz
-Requires:	alsa-lib >= 1.0.0
-Requires:	glib2 >= 1:2.32.0
-Requires:	gstreamer >= 1.0.0
-Requires:	pulseaudio-libs >= 0.9.11-1
+Requires:	alsa-lib%{?_isa} >= 1.0.0
+Requires:	glib2%{?_isa} >= 1:2.32.0
+Requires:	gstreamer%{?_isa} >= 1.0.0
+Requires:	pulseaudio-libs%{?_isa} >= 0.9.11-1
 Requires:	sound-theme-freedesktop
 Requires:	systemd-units >= 0.38
-Requires:	tdb >= 2:1.1
-Requires:	udev-libs >= 1:160
+Requires:	tdb%{?_isa} >= 2:1.1
+Requires:	udev-libs%{?_isa} >= 1:160
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %define		backenddir	%{_libdir}/libcanberra-%{version}
@@ -60,7 +61,7 @@ Mała i lekka implementacja specyfikacji XDG Sound Theme
 Summary:	Header files for libcanberra library
 Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki libcanberra
 Group:		Development/Libraries
-Requires:	%{name} = %{version}-%{release}
+Requires:	%{name}%{?_isa} = %{version}-%{release}
 
 %description devel
 Header files for libcanberra library.
@@ -72,7 +73,7 @@ Pliki nagłówkowe biblioteki libcanberra.
 Summary:	Static libcanberra library
 Summary(pl.UTF-8):	Statyczna biblioteka libcanberra
 Group:		Development/Libraries
-Requires:	%{name}-devel = %{version}-%{release}
+Requires:	%{name}-devel%{?_isa} = %{version}-%{release}
 
 %description static
 Static libcanberra library.
@@ -97,10 +98,10 @@ API biblioteki libcanberra dla języka Vala.
 Summary:	GTK+ bindings for libcanberra library
 Summary(pl.UTF-8):	Wiązania GTK+ do biblioteki libcanberra
 Group:		X11/Libraries
-Requires:	%{name} = %{version}-%{release}
-Requires:	gtk+2 >= 2:2.20.0
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	gtk+2%{?_isa} >= 2:2.20.0
 Provides:	libcanberra-gtk2
-Obsoletes:	libcanberra-gtk2
+Obsoletes:	libcanberra-gtk2 < 0.8
 
 %description gtk
 GTK+ bindings for libcanberra library.
@@ -112,6 +113,7 @@ Wiązania GTK+ do biblioteki libcanberra.
 Summary:	Common header file for libcanberra-gtk libraries
 Summary(pl.UTF-8):	Wspólny plik nagłówkowy bibliotek libcanberra-gtk
 Group:		X11/Development/Libraries
+BuildArch:	noarch
 
 %description gtk-devel-common
 Common header file for libcanberra-gtk libraries.
@@ -123,10 +125,10 @@ Wspólny plik nagłówkowy bibliotek libcanberra-gtk.
 Summary:	Development files for libcanberra-gtk library
 Summary(pl.UTF-8):	Pliki programistyczne biblioteki libcanberra-gtk
 Group:		X11/Development/Libraries
-Requires:	%{name}-devel = %{version}-%{release}
-Requires:	%{name}-gtk = %{version}-%{release}
+Requires:	%{name}-devel%{?_isa} = %{version}-%{release}
+Requires:	%{name}-gtk%{?_isa} = %{version}-%{release}
 Requires:	%{name}-gtk-devel-common = %{version}-%{release}
-Requires:	gtk+2-devel >= 2:2.20.0
+Requires:	gtk+2-devel%{?_isa} >= 2:2.20.0
 
 %description gtk-devel
 Development files for libcanberra-gtk library.
@@ -138,7 +140,7 @@ Pliki programistyczne biblioteki libcanberra-gtk.
 Summary:	Static libcanberra-gtk library
 Summary(pl.UTF-8):	Statyczna biblioteka libcanberra-gtk
 Group:		X11/Development/Libraries
-Requires:	%{name}-gtk-devel = %{version}-%{release}
+Requires:	%{name}-gtk-devel%{?_isa} = %{version}-%{release}
 
 %description gtk-static
 Static libcanberra-gtk library.
@@ -152,6 +154,7 @@ Summary(pl.UTF-8):	API biblioteki libcanberra-gtk dla języka Vala
 Group:		Development/Libraries
 Requires:	%{name}-gtk-devel-common = %{version}-%{release}
 Requires:	vala-libcanberra = %{version}-%{release}
+BuildArch:	noarch
 
 %description -n vala-libcanberra-gtk
 libcanberra-gtk API for Vala language.
@@ -163,7 +166,7 @@ API biblioteki libcanberra-gtk dla języka Vala.
 Summary:	GTK+ 3.x bindings for libcanberra library
 Summary(pl.UTF-8):	Wiązania GTK+ 3.x do biblioteki libcanberra
 Group:		X11/Libraries
-Requires:	%{name} = %{version}-%{release}
+Requires:	%{name}%{?_isa} = %{version}-%{release}
 
 %description gtk3
 GTK+ 3.x bindings for libcanberra library.
@@ -175,10 +178,10 @@ Wiązania GTK+ 3.x do biblioteki libcanberra.
 Summary:	Development files for libcanberra-gtk3 library
 Summary(pl.UTF-8):	Pliki programistyczne biblioteki libcanberra-gtk3
 Group:		X11/Development/Libraries
-Requires:	%{name}-devel = %{version}-%{release}
+Requires:	%{name}-devel%{?_isa} = %{version}-%{release}
 Requires:	%{name}-gtk-devel-common = %{version}-%{release}
-Requires:	%{name}-gtk3 = %{version}-%{release}
-Requires:	gtk+3-devel >= 3.0.0
+Requires:	%{name}-gtk3%{?_isa} = %{version}-%{release}
+Requires:	gtk+3-devel%{?_isa} >= 3.0.0
 
 %description gtk3-devel
 Development files for libcanberra-gtk3 library.
@@ -190,7 +193,7 @@ Pliki programistyczne biblioteki libcanberra-gtk3.
 Summary:	Static libcanberra-gtk3 library
 Summary(pl.UTF-8):	Statyczna biblioteka libcanberra-gtk3
 Group:		X11/Development/Libraries
-Requires:	%{name}-gtk3-devel = %{version}-%{release}
+Requires:	%{name}-gtk3-devel%{?_isa} = %{version}-%{release}
 
 %description gtk3-static
 Static libcanberra-gtk3 library.
@@ -216,7 +219,7 @@ Summary:	Files required to play login sound in GNOME
 Summary(pl.UTF-8):	Pliki potrzebne do odtwarzania dźwięku logowania w GNOME
 Group:		Applications
 Requires(post,preun):	GConf2
-Requires:	%{name}-gtk = %{version}-%{release}
+Requires:	%{name}-gtk%{?_isa} = %{version}-%{release}
 
 %description gnome
 Files required to play login sound in GNOME.
@@ -279,22 +282,22 @@ rm -rf $RPM_BUILD_ROOT
 %defattr(644,root,root,755)
 %doc README
 %attr(755,root,root) %{_bindir}/canberra-boot
-%attr(755,root,root) %{_libdir}/libcanberra.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libcanberra.so.0
+%{_libdir}/libcanberra.so.*.*.*
+%ghost %{_libdir}/libcanberra.so.0
 %dir %{backenddir}
-%attr(755,root,root) %{backenddir}/libcanberra-alsa.so
-%attr(755,root,root) %{backenddir}/libcanberra-gstreamer.so
-%attr(755,root,root) %{backenddir}/libcanberra-oss.so
-%attr(755,root,root) %{backenddir}/libcanberra-pulse.so
-%attr(755,root,root) %{backenddir}/libcanberra-null.so
-%attr(755,root,root) %{backenddir}/libcanberra-multi.so
+%{backenddir}/libcanberra-alsa.so
+%{backenddir}/libcanberra-gstreamer.so
+%{backenddir}/libcanberra-oss.so
+%{backenddir}/libcanberra-pulse.so
+%{backenddir}/libcanberra-null.so
+%{backenddir}/libcanberra-multi.so
 %{systemdunitdir}/canberra-system-bootup.service
 %{systemdunitdir}/canberra-system-shutdown-reboot.service
 %{systemdunitdir}/canberra-system-shutdown.service
 
 %files devel
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libcanberra.so
+%{_libdir}/libcanberra.so
 %{_includedir}/canberra.h
 %{_pkgconfigdir}/libcanberra.pc
 
@@ -311,9 +314,9 @@ rm -rf $RPM_BUILD_ROOT
 %if %{without gtk3}
 %attr(755,root,root) %{_bindir}/canberra-gtk-play
 %endif
-%attr(755,root,root) %{_libdir}/libcanberra-gtk.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libcanberra-gtk.so.0
-%attr(755,root,root) %{_libdir}/gtk-2.0/modules/libcanberra-gtk-module.so
+%{_libdir}/libcanberra-gtk.so.*.*.*
+%ghost %{_libdir}/libcanberra-gtk.so.0
+%{_libdir}/gtk-2.0/modules/libcanberra-gtk-module.so
 
 %files gtk-devel-common
 %defattr(644,root,root,755)
@@ -321,7 +324,7 @@ rm -rf $RPM_BUILD_ROOT
 
 %files gtk-devel
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libcanberra-gtk.so
+%{_libdir}/libcanberra-gtk.so
 %{_pkgconfigdir}/libcanberra-gtk.pc
 
 %files gtk-static
@@ -336,14 +339,14 @@ rm -rf $RPM_BUILD_ROOT
 %files gtk3
 %defattr(644,root,root,755)
 %attr(755,root,root) %{_bindir}/canberra-gtk-play
-%attr(755,root,root) %{_libdir}/libcanberra-gtk3.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libcanberra-gtk3.so.0
-%attr(755,root,root) %{_libdir}/gtk-3.0/modules/libcanberra-gtk-module.so
-%attr(755,root,root) %{_libdir}/gtk-3.0/modules/libcanberra-gtk3-module.so
+%{_libdir}/libcanberra-gtk3.so.*.*.*
+%ghost %{_libdir}/libcanberra-gtk3.so.0
+%{_libdir}/gtk-3.0/modules/libcanberra-gtk-module.so
+%{_libdir}/gtk-3.0/modules/libcanberra-gtk3-module.so
 
 %files gtk3-devel
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libcanberra-gtk3.so
+%{_libdir}/libcanberra-gtk3.so
 %{_pkgconfigdir}/libcanberra-gtk3.pc
 
 %files gtk3-static
